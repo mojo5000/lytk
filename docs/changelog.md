@@ -53,6 +53,20 @@ engineering notes are in the [development log](devlog.md).
   and a rest with no duration after it lasts as long, as after a note.
   The multiplier was dropped, so every note after the rest came early
   (Debussy's *Clair de lune* on Mutopia, bars 19–23).
+- A note or chord standing alone in `<< >>` is read, as a braced one is:
+  `<< bes2. { s8 <f' bes>4 … } >>`, `<< { a2 gis } \\ <d e>1 >>`,
+  `<< c4 e g >>`. It was dropped, and under `\relative` the music after
+  it went on from the wrong pitch, an octave off (Debussy's *Clair de
+  lune* and Grieg's *Hjemkomst* on Mutopia). On a side of `\\` it starts
+  where the side starts, as LilyPond makes each side simultaneous music.
+- A command on a side of `\\` takes its arguments (`\clef bass`, `\repeat
+  unfold 4 { … }`). It was read as a variable, so the clef was lost and
+  the repeat played once. A variable the source names as a command
+  (`\voiceOne`) is still the variable.
+- A side of `\\` that starts without a duration takes the one written
+  before it, in the other side: in `<< { d'16 e' } \\ { g' } >>` the `g'`
+  is a sixteenth, as in LilyPond. It took the duration from before the
+  block (Bach's BWV 928 on Mutopia, bar 6).
 
 ## [0.6.5] - 2026-11-27
 
